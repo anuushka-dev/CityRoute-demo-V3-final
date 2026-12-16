@@ -1,10 +1,13 @@
-# CityRoute — Urban Routing, Delivery Optimization & Multi-Driver Dispatch Engine
+# CityRoute · Deployment snapshot
 
-CityRoute is an open-source last-mile urban routing, multi-stop delivery optimization (VRP), and multi-driver dispatch platform built with **FastAPI**, **NetworkX / OSMnx**, **Redis**, and **React + Leaflet**.
+This repository preserves the V3 deployment configuration for the routing and dispatch demo. The hosted Render service is currently suspended.
 
-Live:- https://cityroute-demo-v3-final.onrender.com (Suspended currently. As you know need money to keep it running. LOL! but enough to show case my skills.)
+- [Current source and local setup](https://github.com/anuushka-dev/CityRoute-V3/blob/main/QUICKSTART.md)
+- [Explore three precomputed routes on the portfolio](https://anushkadev.vercel.app/#featured)
+- [View the deployment configuration](docker-compose.yml)
 
-It provides both:
+## Included workflows
+
 1. **Product Workspace** — Interactive map-based workflows for:
    - **Route**: Point-to-point shortest-path routing (`A*` vs `Bidirectional A*`) with BallTree coordinate snapping and ETA estimation.
    - **Deliveries (VRP)**: Multi-stop delivery tour optimization (`Nearest-Neighbor Greedy` → `2-Opt` → `Large Neighborhood Search (LNS)`) and `N×N` road distance/ETA matrix generation.
