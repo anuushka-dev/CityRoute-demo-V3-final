@@ -6,6 +6,18 @@ This repository preserves the V3 deployment configuration for the routing and di
 - [Explore three precomputed routes on the portfolio](https://anushkadev.vercel.app/#featured)
 - [View the deployment configuration](docker-compose.yml)
 
+## Run in GitHub Codespaces
+
+[Open CityRoute deployment demo in Codespaces](https://codespaces.new/anuushka-dev/CityRoute-demo-V3-final). Choose `main`, click **Create codespace**, then open **Terminal → New Terminal** and run this from the repository root.
+
+```sh
+bash .devcontainer/run.sh
+```
+
+When the server is ready, open **Ports → 8010 → Open in Browser**. Choose **Route** and select two points in Kanpur. The snapshot serves the dashboard and API together using the bundled graph and an in-memory cache when Redis is absent. Check `/health` or open `/docs`. Map tiles need internet access.
+
+Press **Ctrl+C** to stop the server. Save your changes and [stop the codespace](https://github.com/codespaces) to end compute usage.
+
 ## Included workflows
 
 1. **Product Workspace** — Interactive map-based workflows for:

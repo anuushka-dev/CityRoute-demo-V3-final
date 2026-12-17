@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 import logging
+from time import perf_counter
 from typing import Any
 
 import networkx as nx
+import psutil
 
 from app.config import settings
 from app.utils.graphio import (
@@ -36,6 +38,7 @@ def extract_graph_stats(graph: Any) -> dict[str, Any]:
         _CONNECTIVITY_CACHE[graph_id] = (component_count, largest_component_size)
 
     return {
+        "city": settings.city_name,
         "city_name": settings.city_name,
         "city_short_name": settings.city_short_name,
         "graph_path": str(settings.graph_path),
@@ -43,6 +46,8 @@ def extract_graph_stats(graph: Any) -> dict[str, Any]:
         "edges": graph.number_of_edges(),
         "weakly_connected_components": component_count,
         "largest_weak_component_nodes": largest_component_size,
+        "largest_component_nodes": largest_component_size,
+        "is_weakly_connected": component_count == 1,
         "is_multigraph": graph.is_multigraph(),
         "is_directed": graph.is_directed(),
         "graph_backend": graph_backend(),
@@ -61,6 +66,7 @@ def extract_graph_stats(graph: Any) -> dict[str, Any]:
 
 
 def load_or_download_graph() -> tuple[Any | None, dict[str, Any]]:
+    started = perf_counter()
     ensure_directories()
     graph_path = settings.graph_path
 
@@ -105,6 +111,10 @@ def load_or_download_graph() -> tuple[Any | None, dict[str, Any]]:
 
         stats = extract_graph_stats(graph)
         stats["loaded"] = True
+        stats["graph_loaded"] = True
+        stats["load_time_s"] = round(perf_counter() - started, 6)
+        stats["graph_file_size_mb"] = round(graph_path.stat().st_size / (1024**2), 3)
+        stats["memory_mb"] = round(psutil.Process().memory_info().rss / (1024**2), 3)
         stats["source"] = source
         stats["mode"] = "bbox" if settings.use_bbox_graph else "place"
         if osmnx_import_error() is not None:
@@ -116,6 +126,8 @@ def load_or_download_graph() -> tuple[Any | None, dict[str, Any]]:
         logger.exception("Failed to initialize road graph: %s", exc)
         return None, {
             "loaded": False,
+            "graph_loaded": False,
+            "city": settings.city_name,
             "city_name": settings.city_name,
             "city_short_name": settings.city_short_name,
             "graph_path": str(graph_path),

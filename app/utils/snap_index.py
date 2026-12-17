@@ -164,8 +164,8 @@ def query_snap_index(
     return {
         "nearest_node": nearest_node,
         "snapped": {
-            "lat": round(snapped_lat, 6),
-            "lon": round(snapped_lon, 6),
+            "lat": snapped_lat,
+            "lon": snapped_lon,
         },
         "snap_distance_m": round(snap_distance_m, 2),
         "snap_method": snap_index.method,
