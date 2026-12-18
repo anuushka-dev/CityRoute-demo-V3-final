@@ -8,7 +8,9 @@ This repository preserves the V3 deployment configuration for the routing and di
 
 ## Run in GitHub Codespaces
 
-[Open CityRoute deployment demo in Codespaces](https://codespaces.new/anuushka-dev/CityRoute-demo-V3-final). Choose `main`, click **Create codespace**, then open **Terminal → New Terminal** and run this from the repository root.
+[Open CityRoute deployment demo in Codespaces](https://codespaces.new/anuushka-dev/CityRoute-demo-V3-final). Choose `main` and select **Automatic demo** under **Dev container configuration**. Click **Create codespace**. Setup starts the project and checks that it responds. Open `.devcontainer/demo/startup.log` to see progress and look for `Ready`. Keep ports private.
+
+For manual startup, use the default configuration and run this in **Terminal → New Terminal** from the repository root.
 
 ```sh
 bash .devcontainer/run.sh
@@ -16,7 +18,7 @@ bash .devcontainer/run.sh
 
 When the server is ready, open **Ports → 8010 → Open in Browser**. Choose **Route** and select two points in Kanpur. The snapshot serves the dashboard and API together using the bundled graph and an in-memory cache when Redis is absent. Check `/health` or open `/docs`. Map tiles need internet access.
 
-Press **Ctrl+C** to stop the server. Save your changes and [stop the codespace](https://github.com/codespaces) to end compute usage.
+For manual runs, press **Ctrl+C** to stop the server. For either mode, save your changes and [stop the codespace](https://github.com/codespaces) to end compute usage. The automatic demo starts again when you resume the codespace.
 
 ## Included workflows
 
